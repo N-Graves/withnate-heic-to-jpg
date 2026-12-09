@@ -9,6 +9,25 @@ a `heic/` folder holding the decoder, and a demo page.
 
 The converter's own code is MIT licensed. The decoder in `dist/heic/` is LGPL (see below).
 
+## Try it
+
+The live version runs at [withnate.co.uk/tools/heic-to-jpg](https://withnate.co.uk/tools/heic-to-jpg/). Nothing is uploaded: the file stays in your browser.
+
+## Run it locally
+
+Needs Node.js 20 or newer and git.
+
+```bash
+git clone https://github.com/N-Graves/withnate-heic-to-jpg.git
+cd withnate-heic-to-jpg
+npm ci
+npm run demo
+```
+
+Then open http://localhost:4178/demo/ . The demo page is `demo/index.html`, served with the freshly built files from `dist/`.
+
+To use it on your own site, run `npm run build`, copy the contents of `dist/` to your site, and add the markup described under Integration below.
+
 ## The decoder, and its licence
 
 HEIC is HEVC (H.265) compressed. The decoding is done by
@@ -65,6 +84,17 @@ The page's Content Security Policy needs `'wasm-unsafe-eval'` in `script-src`, a
 `img-src` for the preview. The decoder build cannot fetch its own `.wasm` in a browser, so the
 script fetches it from the same folder and hands the bytes over: that is its only network request.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run demo` | Build, then serve the demo page locally |
+| `npm run prove` | Switch off each guard in turn and confirm a test fails |
+
 ## Checks
 
 - `npm test`: 11 tests over `src/plan.ts`.
@@ -78,6 +108,10 @@ Tried in Chrome with real HEIC files, an opaque one and one with transparency.
 ## Built on
 
 [`@nasdigitaluk/withnate-tool-core`](https://github.com/N-Graves/withnate-tool-core), bundled in.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
