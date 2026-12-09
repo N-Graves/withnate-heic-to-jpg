@@ -1,5 +1,7 @@
 # withnate-heic-to-jpg
 
+[![CI](https://github.com/N-Graves/withnate-heic-to-jpg/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/withnate-heic-to-jpg/actions/workflows/ci.yml)
+
 Convert an iPhone HEIC photo to a JPG or PNG, in the browser.
 
 **Nothing is uploaded.** The photo is decoded on the page, by a WebAssembly build of libheif that
